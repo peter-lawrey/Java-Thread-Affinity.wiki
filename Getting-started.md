@@ -13,7 +13,9 @@ Try running vanilla.java.affinity.AffinitySupportMain and it should print someth
     Estimated clock frequency was 3400 MHz
     Assigning cpu 7 to Thread[main,5,main]
     Assigning cpu 6 to Thread[reader,5,main]
+    Assigning cpu 3 to Thread[writer,5,main]
     Releasing cpu 7 from Thread[main,5,main]
+    Assigning cpu 7 to Thread[engine,5,main]
     
     The assignment of CPUs is
     0: General use CPU
@@ -25,7 +27,6 @@ Try running vanilla.java.affinity.AffinitySupportMain and it should print someth
     6: Thread[reader,5,main] alive=true
     7: Thread[engine,5,main] alive=true
 
-    Assigning cpu 7 to Thread[engine,5,main]
     Releasing cpu 6 from Thread[reader,5,main]
     Releasing cpu 3 from Thread[writer,5,main]
     Releasing cpu 7 from Thread[engine,5,main]
