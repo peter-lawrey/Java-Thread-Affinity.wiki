@@ -3,3 +3,5 @@ Welcome to the Java-Thread-Affinity wiki!
 Why use this library?  This library helps you reduce the jitter you can get in critical threads.  It works best when you have more free cores than critical threads.  In this situation you can improve throughput and significantly reduce 99%, 99.9% and 99.99% latencies.
 
 [[Getting started]]
+
+[[How it works]]
