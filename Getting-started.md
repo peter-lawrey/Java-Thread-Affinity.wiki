@@ -5,7 +5,7 @@ You need reserve some CPUs for dedicated use.  On Linux, you can do this by edit
 
 isolcpus=2,3,6,7
 
-assuming you have an i7.  If you have a different processor(s) you need to look at /proc/cpuinfo to determine which combination are worth reserving. (A reboot is required)
+assuming you have an i7.  If you have a different processor(s) you need to look at /proc/cpuinfo to determine which combination are worth reserving. (A reboot is required)  I would suggest using all the threads of the same core (if you have hyper threading) and use the same socket (if you multiple sockets(  You could try reserving an entire socket so that chip is only used for your programs.
 
 ## Configuring irqbalance
 
