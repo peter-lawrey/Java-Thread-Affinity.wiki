@@ -1,5 +1,34 @@
 The Affinity Library lets you assign and release CPUs to threads.
 
+## Reserving some CPUs
+You need reserve some CPUs for dedicated use.  On Linux, you can do this by editing grub.conf under /boot/grub/grub.conf add this argument
+
+isolcpus=2,3,6,7
+
+assuming you have an i7.  If you have a different processor(s) you need to look at /proc/cpuinfo to determine which combination are worth reserving. (A reboot is required)
+
+## Configuring irqbalance
+
+In /etc/sysconfig/irqbalance you can set
+
+IRQBALANCE_BANNED_CPUS=CC
+
+However, I haven't go this to work and I turn off irqbalance instead.
+
+# chkconfig irqbalance off
+
+## Assigning reserved CPUs on the command line.
+
+With or without this you can set a bit mask of reserved CPUs with
+
+-Daffinity.reserved=cc
+
+This can be used to trial reserving CPUs, or if you have more than one program needing reserved CPUs (to ensure they don't try to use the same CPU)
+
+Note: I won't be as effective as preventing other threads from using those CPUs.
+
+## Building the library
+
 First you need to build the library for your platform on Linux.
 
 1. Check it out the source
@@ -7,6 +36,8 @@ First you need to build the library for your platform on Linux.
 1. Compile it with mvn compile
 1. Add the library libaffinity.so to your LD_LIBRARY_PATH or link it to you work directory.
 1. Build it with mvn test
+
+## What you can expect to see.
 
 Try running vanilla.java.affinity.AffinitySupportMain and it should print something like
 
