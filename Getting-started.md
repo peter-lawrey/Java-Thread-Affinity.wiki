@@ -15,7 +15,7 @@ IRQBALANCE_BANNED_CPUS=CC
 
 However, I haven't go this to work and I turn off irqbalance instead.
 
-# chkconfig irqbalance off
+root$ chkconfig irqbalance off
 
 ## Assigning reserved CPUs on the command line.
 
