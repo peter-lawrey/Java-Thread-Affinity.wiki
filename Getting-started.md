@@ -1,7 +1,7 @@
 The Affinity Library lets you assign and release CPUs to threads.
 
 ## Reserving some CPUs
-You need reserve some CPUs for dedicated use.  On Linux, you can do this by editing grub.conf under /boot/grub/grub.conf add this argument
+You need reserve some CPUs for dedicated use.  On Linux, you can do this by editing grub.conf or grub.cfg under /boot/grub/grub.conf add this argument
 
 isolcpus=2,3,6,7
 
@@ -9,7 +9,7 @@ assuming you have an i7.  If you have a different processor(s) you need to look 
 
 ## Configuring irqbalance
 
-In /etc/sysconfig/irqbalance you can set
+In /etc/sysconfig/irqbalance or /etc/defaults/irqbalance you can set
 
 IRQBALANCE_BANNED_CPUS=CC
 
@@ -39,15 +39,15 @@ First you need to build the library for your platform on Linux.
 
 ## What you can expect to see.
 
-Try running vanilla.java.affinity.AffinitySupportMain and it should print something like
+Try running vanilla.java.affinity.AffinityLockMain and it should print something like
 
-    Estimated clock frequency was 3400 MHz
+    Estimated clock frequency was 3724 MHz
     Assigning cpu 7 to Thread[main,5,main]
     Assigning cpu 6 to Thread[reader,5,main]
     Assigning cpu 3 to Thread[writer,5,main]
     Releasing cpu 7 from Thread[main,5,main]
     Assigning cpu 7 to Thread[engine,5,main]
-    
+
     The assignment of CPUs is
     0: General use CPU
     1: General use CPU
@@ -60,4 +60,4 @@ Try running vanilla.java.affinity.AffinitySupportMain and it should print someth
 
     Releasing cpu 6 from Thread[reader,5,main]
     Releasing cpu 3 from Thread[writer,5,main]
-    Releasing cpu 7 from Thread[engine,5,main]
+    Releasing cpu 7 from Thread[engine,5,main]`
