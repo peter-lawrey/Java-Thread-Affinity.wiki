@@ -14,7 +14,7 @@ Using the layout information you can declare how you want your threads laid out 
 * DIFFERENT_CORE - any other core.
 * ANY - any available.
 
-The strategies are evaluated in order to (like a search path) to find the next appropriate thread.
+The strategies are evaluated in order to (like a search path) to find the next appropriate thread. The first match is taken.
 If ANY is not the last strategy, a warning is logged and no cpu is assigned (leaving the OS to choose)
 
 For example, 
