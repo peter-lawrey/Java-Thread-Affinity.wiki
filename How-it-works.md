@@ -21,3 +21,8 @@ For example,
 * SAME_SOCKET, SAME_CORE, ANY means preferably on a different core on the same socket, or the same core, otherwise any cpu.
 * DIFFERENT_SOCKET, DIFFERENT_CORE means preferably on a different socket, or a different core otherwise don't bind the thread and let the OS pick one.
 
+It is assumed that cpu ids stride cores. i.e. if you have four cores, the last four cpu ids will be on different cores.  This matters because it allocates cpu ids from the last to first (not cpu 0) and you will natrually want to spread across cores if possible, only sharing cores if you have to.
+
+CPU 0 cannot be allocated because its is assumed that the OS, interrupts, other processes and your threads which are not bound need to run somewhere and the minimum number of cpus for this is 1. On Linux, CPU 0 is more likey to be used by the OS, interrupts unless you change it, so it is a natural choice to leave.
+
+This means that if you want to bind more thread than you have reservable CPUs, those threads will be left to the OS to schedule (possibly on cpu 0)
