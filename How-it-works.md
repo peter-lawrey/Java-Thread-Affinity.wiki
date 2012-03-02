@@ -5,7 +5,7 @@ If you haven't done this, or you want to run multiple processes like this, you c
 To allocate a thread to a cpu, it sets the thread affinity to only one cpu, assuming no other thread will be assigned to it. It can't prevent other thread or interrupts using the CPU, however you can configure the OS (Linux definitively and Window I would expect you can) not to use certain CPUs unless specific scheduled to do so.
 
 ## CPU Layout
-A machine has one or more Sockets (whole chips). Many machine have only one socket, but many have two and a few have four.
+A machine has one or more Sockets (whole chips). Many machine have only one socket, but some have two and a few have four.
 
 Each socket can have a number of cores, between one and eight is common.
 
