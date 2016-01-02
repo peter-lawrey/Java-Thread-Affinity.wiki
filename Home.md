@@ -5,3 +5,9 @@ Why use this library?  This library helps you reduce the jitter you can get in c
 [[Getting started]]
 
 [[How it works]]
+
+## Java SE Java EE Training Courses
+
+<a href="http://wisentechnologies.com/it-courses/java-training.aspx" title="Java Training Institutes in Chennai">Java Training  Institutes in Chennai</a>
+
+<a href="http://wisentechnologies.com/it-courses/java-training.aspx" title="Java Training in Chennai">Java Training  in Chennai</a> 
