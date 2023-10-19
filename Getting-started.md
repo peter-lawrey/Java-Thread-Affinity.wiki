@@ -1,45 +1,48 @@
 The Affinity Library lets you assign and release CPUs to threads.
 
-## Reserving some CPUs
-You need reserve some CPUs for dedicated use.  On Linux, you can do this by editing grub.conf or grub.cfg under /boot/grub/grub.conf add this argument
+## Reserving Some CPUs
+You need to reserve some CPUs for dedicated use. On Linux, you can do this by editing grub.conf or grub.cfg under /boot/grub/grub.conf.
+Add this argument:
 
-isolcpus=2,3,6,7
+`isolcpus=2,3,6,7`
 
-assuming you have an i7.  If you have a different processor(s) you need to look at /proc/cpuinfo to determine which combination are worth reserving. (A reboot is required)  I would suggest using all the threads of the same core (if you have hyper threading) and use the same socket (if you multiple sockets(  You could try reserving an entire socket so that chip is only used for your programs.
+**NOTE:**
+This assumes you have an i7. If you have a different processor(s) you need to look at `/proc/cpuinfo` to determine which combination are worth reserving. A reboot is required.
+
+I would suggest using all the threads of the same core (if you have hyper threading) and use the same socket.
+If you have multiple sockets, you could try reserving an entire socket so that that chip is only used for your programs.
 
 ## Configuring irqbalance
 
-In /etc/sysconfig/irqbalance or /etc/defaults/irqbalance you can set
+In `/etc/sysconfig/irqbalance` or `/etc/defaults/irqbalance` you can set:
 
-IRQBALANCE_BANNED_CPUS=CC
+`IRQBALANCE_BANNED_CPUS=CC`
 
-However, I haven't go this to work and I turn off irqbalance instead.
+In the case this is not working, turn off `irqbalance` instead using the following command:
 
-$ sudo chkconfig irqbalance off
+`$ sudo chkconfig irqbalance off`
 
-## Assigning reserved CPUs on the command line.
+## Assigning Reserved CPUs on the Command Line.
 
-With or without this you can set a bit mask of reserved CPUs with
+With or without this you can set a bitmask of reserved CPUs with:
 
--Daffinity.reserved=cc
+`-Daffinity.reserved=cc`
 
-This can be used to trial reserving CPUs, or if you have more than one program needing reserved CPUs (to ensure they don't try to use the same CPU)
+This can be used to trial reserving CPUs, or if you have more than one program needing reserved CPUs, this ensures that they don't try to use the same CPU.
 
-Note: I won't be as effective as preventing other threads from using those CPUs.
+**NOTE:** This strategy won't be as effective as preventing other threads from using those CPUs.
 
-## Building the library
+## Building the Library
 
-First you need to build the library for your platform on Linux.
+You will firstly need to build the library for your platform on Linux by:
 
-1. Check it out the source
-1. make the Makefile executable (on unix) chmod +x src/main/c/Makefile (You need `gcc` and `make` installed)
-1. Compile it with mvn compile
-1. Add the library libaffinity.so to your LD_LIBRARY_PATH or link it to you work directory.
-1. Build it with mvn test
+1. Checking out the source.
+1. Making the Makefile executable. On Unix - `chmod +x src/main/c/Makefile`. **NOTE:** You will need `gcc` and `make` installed.
+1. Compile it with `mvn compile`.
+1. Add the library `libaffinity.so` to your LD_LIBRARY_PATH or link it to you work directory.
+1. Build it with `mvn test`.
 
-## What you can expect to see.
-
-Try running vanilla.java.affinity.AffinityLockMain and it should print something like
+## What To Expect
 
     Estimated clock frequency was 3724 MHz
     Assigning cpu 7 to Thread[main,5,main]
